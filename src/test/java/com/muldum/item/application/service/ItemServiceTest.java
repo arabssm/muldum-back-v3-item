@@ -13,6 +13,8 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
 class ItemServiceTest {
@@ -62,5 +64,47 @@ class ItemServiceTest {
         // then
         assertThat(foundItem).isPresent();
         assertThat(foundItem.get()).isEqualTo(item);
+    }
+
+    @Test
+    void updateItem() {
+        // given
+        Long itemId = 1L;
+        Item existingItem = Item.builder()
+                .id(itemId)
+                .name("existing item")
+                .description("existing description")
+                .price(10000.0)
+                .imageUrl("existing.jpg")
+                .ownerId(1L)
+                .build();
+        Item updatedItem = Item.builder()
+                .id(itemId)
+                .name("updated item")
+                .description("updated description")
+                .price(20000.0)
+                .imageUrl("updated.jpg")
+                .ownerId(1L)
+                .build();
+        given(itemPort.update(any(Item.class))).willReturn(updatedItem);
+
+        // when
+        Item result = itemService.updateItem(updatedItem);
+
+        // then
+        assertThat(result).isEqualTo(updatedItem);
+    }
+
+    @Test
+    void deleteItem() {
+        // given
+        Long itemId = 1L;
+
+        // when
+        itemService.deleteItem(itemId);
+
+        // then
+        // verify that itemPort.deleteById was called with itemId
+        verify(itemPort, times(1)).deleteById(itemId);
     }
 }
