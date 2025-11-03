@@ -4,9 +4,9 @@ import com.muldum.item.application.port.in.ItemUseCase;
 import com.muldum.item.application.port.out.ItemPort;
 import com.muldum.item.domain.Item;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-
-import java.util.Optional;
+import com.muldum.item.application.dto.ItemSearchCriteria;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Service
 @RequiredArgsConstructor
@@ -32,5 +32,10 @@ public class ItemService implements ItemUseCase {
     @Override
     public void deleteItem(Long id) {
         itemPort.deleteById(id);
+    }
+
+    @Override
+    public Page<Item> searchItems(ItemSearchCriteria criteria, Pageable pageable) {
+        return itemPort.searchItems(criteria, pageable);
     }
 }
