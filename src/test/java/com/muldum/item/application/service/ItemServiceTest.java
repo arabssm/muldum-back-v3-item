@@ -2,6 +2,9 @@ package com.muldum.item.application.service;
 
 import com.muldum.item.application.port.out.ItemPort;
 import com.muldum.item.domain.Item;
+import com.muldum.item.domain.ItemCategory;
+import com.muldum.item.domain.ItemCondition;
+import com.muldum.item.domain.ItemStatus;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -34,6 +37,10 @@ class ItemServiceTest {
                 .price(10000.0)
                 .imageUrl("test.jpg")
                 .ownerId(1L)
+                .status(ItemStatus.AVAILABLE)
+                .category(ItemCategory.ELECTRONICS)
+                .condition(ItemCondition.NEW)
+                .location("Seoul")
                 .build();
         given(itemPort.save(any(Item.class))).willReturn(item);
 
@@ -55,6 +62,10 @@ class ItemServiceTest {
                 .price(10000.0)
                 .imageUrl("test.jpg")
                 .ownerId(1L)
+                .status(ItemStatus.AVAILABLE)
+                .category(ItemCategory.ELECTRONICS)
+                .condition(ItemCondition.NEW)
+                .location("Seoul")
                 .build();
         given(itemPort.findById(itemId)).willReturn(Optional.of(item));
 
@@ -77,6 +88,10 @@ class ItemServiceTest {
                 .price(10000.0)
                 .imageUrl("existing.jpg")
                 .ownerId(1L)
+                .status(ItemStatus.AVAILABLE)
+                .category(ItemCategory.ELECTRONICS)
+                .condition(ItemCondition.NEW)
+                .location("Seoul")
                 .build();
         Item updatedItem = Item.builder()
                 .id(itemId)
@@ -85,6 +100,10 @@ class ItemServiceTest {
                 .price(20000.0)
                 .imageUrl("updated.jpg")
                 .ownerId(1L)
+                .status(ItemStatus.SOLD)
+                .category(ItemCategory.BOOKS)
+                .condition(ItemCondition.USED)
+                .location("Busan")
                 .build();
         given(itemPort.update(any(Item.class))).willReturn(updatedItem);
 
