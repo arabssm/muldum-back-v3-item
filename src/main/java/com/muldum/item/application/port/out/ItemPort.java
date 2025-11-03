@@ -9,4 +9,8 @@ public interface ItemPort {
     Item save(Item item);
 
     Optional<Item> findById(Long id);
+
+    Item update(Item item);
+
+    void deleteById(Long id);
 }

@@ -23,4 +23,14 @@ public class ItemService implements ItemUseCase {
     public Optional<Item> findItemById(Long id) {
         return itemPort.findById(id);
     }
+
+    @Override
+    public Item updateItem(Item item) {
+        return itemPort.update(item);
+    }
+
+    @Override
+    public void deleteItem(Long id) {
+        itemPort.deleteById(id);
+    }
 }

@@ -25,4 +25,27 @@ public class ItemController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Item> updateItem(@PathVariable Long id, @RequestBody Item item) {
+        return itemUseCase.findItemById(id)
+                .map(existingItem -> {
+                    Item updatedItem = Item.builder()
+                            .id(id)
+                            .name(item.getName())
+                            .description(item.getDescription())
+                            .imageUrl(item.getImageUrl())
+                            .price(item.getPrice())
+                            .ownerId(item.getOwnerId())
+                            .build();
+                    return ResponseEntity.ok(itemUseCase.updateItem(updatedItem));
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteItem(@PathVariable Long id) {
+        itemUseCase.deleteItem(id);
+        return ResponseEntity.noContent().build();
+    }
 }

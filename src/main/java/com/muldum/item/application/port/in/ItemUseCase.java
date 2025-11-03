@@ -9,4 +9,8 @@ public interface ItemUseCase {
     Item createItem(Item item);
 
     Optional<Item> findItemById(Long id);
+
+    Item updateItem(Item item);
+
+    void deleteItem(Long id);
 }

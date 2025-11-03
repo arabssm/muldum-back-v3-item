@@ -23,4 +23,16 @@ public class ItemPersistenceAdapter implements com.muldum.item.application.port.
     public Optional<Item> findById(Long id) {
         return itemRepository.findById(id).map(itemMapper::toDomain);
     }
+
+    @Override
+    public Item update(Item item) {
+        ItemEntity itemEntity = itemMapper.toEntity(item);
+        ItemEntity updatedItemEntity = itemRepository.save(itemEntity);
+        return itemMapper.toDomain(updatedItemEntity);
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        itemRepository.deleteById(id);
+    }
 }
