@@ -1,23 +1,11 @@
-package com.muldum.item.application.service;
+import com.muldum.item.application.dto.ItemSearchCriteria;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
-import com.muldum.item.application.port.out.ItemPort;
-import com.muldum.item.domain.Item;
-import com.muldum.item.domain.ItemCategory;
-import com.muldum.item.domain.ItemCondition;
-import com.muldum.item.domain.ItemStatus;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.util.Optional;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
+import java.util.Arrays;
+import java.util.List;
 
 @ExtendWith(MockitoExtension.class)
 class ItemServiceTest {
@@ -123,7 +111,28 @@ class ItemServiceTest {
         itemService.deleteItem(itemId);
 
         // then
-        // verify that itemPort.deleteById was called with itemId
         verify(itemPort, times(1)).deleteById(itemId);
+    }
+
+    @Test
+    void searchItems() {
+        // given
+        ItemSearchCriteria criteria = ItemSearchCriteria.builder()
+                .name("test")
+                .status(ItemStatus.AVAILABLE)
+                .build();
+        Pageable pageable = PageRequest.of(0, 10);
+        List<Item> items = Arrays.asList(
+                Item.builder().id(1L).name("test item 1").status(ItemStatus.AVAILABLE).build(),
+                Item.builder().id(2L).name("test item 2").status(ItemStatus.AVAILABLE).build()
+        );
+        Page<Item> itemPage = new PageImpl<>(items, pageable, items.size());
+        given(itemPort.searchItems(criteria, pageable)).willReturn(itemPage);
+
+        // when
+        Page<Item> result = itemService.searchItems(criteria, pageable);
+
+        // then
+        assertThat(result).isEqualTo(itemPage);
     }
 }
