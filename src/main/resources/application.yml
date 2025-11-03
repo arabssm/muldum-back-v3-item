@@ -1,0 +1,15 @@
+server:
+  port: ${SERVER_PORT:8002}
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5001/muldum_item}
+    username: ${DB_USER:muldum}
+    password: ${DB_PASS:muldum_pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update # In production, consider using 'validate' or a migration tool like Flyway/Liquibase
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
