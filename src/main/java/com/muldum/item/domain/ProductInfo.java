@@ -13,7 +13,6 @@ public class ProductInfo {
     private final String price;
     private final Integer quantity;
     private final String link;
-    private final String image;
     private final ItemSource itemSource;
     private final String description;
 }

@@ -26,7 +26,6 @@
 -   **`quantity` (Integer):** 수량.
 -   **`price` (String):** 가격.
 -   **`link` (String):** 구매 링크.
--   **`image` (String):** 물품 이미지 링크.
 -   **`itemSource` (ItemSource):** 물품 정보의 출처 (아래 `ItemSource` 참조).
 -   **`description` (String):** 물품에 대한 설명.
 

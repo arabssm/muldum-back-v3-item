@@ -23,7 +23,6 @@
                             "itemRequestName": "USB-C 타입 허브",
                             "itemRequestPrice": "35000",
                             "itemRequestCount": 1,
-                            "itemRequestImage": "https://image.example.com/hub.png",
                             "itemRequestStatus": "PENDING"          }
         ]
         ```
@@ -66,8 +65,7 @@
                 "itemRequestId": "uuid-2",
                 "itemRequestName": "기계식 키보드",
                 "itemRequestPrice": "120000",
-                "itemRequestCount": 1,
-                "itemRequestImage": "https://image.example.com/keyboard.png"
+                "itemRequestCount": 1
           }
         ]
         ```
@@ -256,7 +254,6 @@
             "itemRequestName": "USB-C 타입 허브",
             "itemRequestPrice": "35000",
             "itemRequestCount": 1,
-            "itemRequestImage": "https://image.example.com/hub.png",
             "itemRequestStatus": "PENDING"
           }
         ]

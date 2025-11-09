@@ -17,7 +17,6 @@ public class ProductInfoEmbeddable {
     private String price;
     private Integer quantity;
     private String link;
-    private String image;
     @Enumerated(EnumType.STRING)
     private ItemSource itemSource;
     private String description;

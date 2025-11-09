@@ -36,7 +36,6 @@ public class StudentItemController {
                         item.getProductInfo().getName(),
                         item.getProductInfo().getPrice(),
                         item.getProductInfo().getQuantity(),
-                        item.getProductInfo().getImage(),
                         item.getStatus()))
                 .collect(Collectors.toList());
         return ResponseEntity.ok(response);

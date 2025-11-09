@@ -14,10 +14,9 @@ public class ItemListResponse {
     private String itemName;
     private String itemPrice;
     private Integer itemCount;
-    private String itemImage;
     private ItemStatus itemStatus;
 
-    public static ItemListResponse of(String itemId, String itemName, String itemPrice, Integer itemCount, String itemImage, ItemStatus itemStatus) {
-        return new ItemListResponse(itemId, itemName, itemPrice, itemCount, itemImage, itemStatus);
+    public static ItemListResponse of(String itemId, String itemName, String itemPrice, Integer itemCount, ItemStatus itemStatus) {
+        return new ItemListResponse(itemId, itemName, itemPrice, itemCount, itemStatus);
     }
 }

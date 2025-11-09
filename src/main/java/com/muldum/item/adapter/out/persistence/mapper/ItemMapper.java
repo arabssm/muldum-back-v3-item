@@ -25,7 +25,6 @@ public class ItemMapper {
                         productInfoJpa.getPrice(),
                         productInfoJpa.getQuantity(),
                         productInfoJpa.getLink(),
-                        productInfoJpa.getImage(),
                         productInfoJpa.getItemSource(),
                         productInfoJpa.getDescription()
                 ),
@@ -50,13 +49,12 @@ public class ItemMapper {
         return new ItemJpaEntity(
                 itemRequest.getId(),
                 itemRequest.getTeamId(),
-                itemRequest.getRequestUserId().getValue(),
+                itemRequest.getRequesterUserId().getValue(),
                 new ProductInfoEmbeddable(
                         productInfo.getName(),
                         productInfo.getPrice(),
                         productInfo.getQuantity(),
                         productInfo.getLink(),
-                        productInfo.getImage(),
                         productInfo.getItemSource(),
                         productInfo.getDescription()
                 ),

@@ -8,6 +8,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @Getter
@@ -15,10 +17,19 @@ public class CustomUserDetails implements UserDetails {
 
     private final Long userId;
     private final String userType;
+    private final Long teamId; // Added teamId
 
-    public CustomUserDetails(Long userId, String userType) {
+    // No-argument constructor for Spring Security or testing purposes
+    public CustomUserDetails() {
+        this.userId = null;
+        this.userType = null;
+        this.teamId = null;
+    }
+
+    public CustomUserDetails(Long userId, String userType, Long teamId) {
         this.userId = userId;
         this.userType = userType;
+        this.teamId = teamId;
     }
 
     @Override
@@ -33,13 +44,14 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        if (UserType.SUPER.name().equals(userType)) {
-            Stream<GrantedAuthority> userTypeRoles = Arrays.stream(UserType.values())
-                    .map(type -> new SimpleGrantedAuthority("ROLE_" + type.name()));
-            Stream<GrantedAuthority> roleEnumRoles = Arrays.stream(Role.values())
-                    .map(role -> new SimpleGrantedAuthority("ROLE_" + role.name()));
-            return Stream.concat(userTypeRoles, roleEnumRoles).collect(Collectors.toList());
-        }
+        // Temporarily commented out as UserType and Role enums are not defined in this service
+        // if (UserType.SUPER.name().equals(userType)) {
+        //     Stream<GrantedAuthority> userTypeRoles = Arrays.stream(UserType.values())
+        //             .map(type -> new SimpleGrantedAuthority("ROLE_" + type.name()));
+        //     Stream<GrantedAuthority> roleEnumRoles = Arrays.stream(Role.values())
+        //             .map(role -> new SimpleGrantedAuthority("ROLE_" + role.name()));
+        //     return Stream.concat(userTypeRoles, roleEnumRoles).collect(Collectors.toList());
+        // }
         return Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + userType));
     }
 
