@@ -1,6 +1,6 @@
 # 물품 요청 도메인 (ItemRequest Domain) - 코드 기반 분석
 
-이 문서는 `co.kr.muldum.domain` 패키지의 실제 도메인 모델 코드를 기반으로 물품(Item) 도메인을 설명합니다.
+이 문서는 `co.kr.muldum.domain` 패키지의 실제 도메인 모델 코드를 기반으로 물품 요청(ItemRequest) 도메인을 설명합니다.
 
 ## 1. 핵심 엔티티 및 객체
 
