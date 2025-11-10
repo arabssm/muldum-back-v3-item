@@ -90,13 +90,9 @@
 
 - **Lombok 사용:** `@Getter`, `@AllArgsConstructor` 등 Lombok을 활용하여 보일러플레이트 코드를 줄입니다. 단, `@EqualsAndHashCode`는 엔티티의 고유 식별자(`id`)에만 적용하는 등 신중하게 사용합니다.
 - **예외 처리:** `ErrorCode`와 `BusinessException`을 사용하여 비즈니스 예외 상황을 명확하고 일관되게 처리합니다.
-- **커밋 메시지:** [Conventional Commits](https://www.conventionalcommits.org/ko/v1.0.0/) 스타일을 따라 커밋 목적을 명확히 합니다. (예: `feat: 물품 임시 저장 기능 추가`, `fix: N+1 문제 해결`)
-
 ---
 
 ## 5. 참고 자료
 - [API 명세서 (api.md)](api.md)
 - [RabbitMQ 가이드 (rabbitmq.md)](rabbitmq.md)
-- 매 작업을 끝낼때마다 깃에 커밋을 합니다. 커밋 메시지는 아래의 컨벤션을 따릅니다.
-- [Conventional Commits](https://www.conventionalcommits.org/ko/v1.0.0/) 스타일을 따라 커밋 목적을 명확히 합니다. (예: `feat: 물품 임시 저장 기능 추가`, `fix: N+1 문제 해결`)
 - 도메인 모델에 대한 자세한 내용은 [domain.md](domain.md)를 참고하세요.
