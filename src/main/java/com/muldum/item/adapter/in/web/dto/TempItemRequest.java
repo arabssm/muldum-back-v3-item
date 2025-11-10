@@ -8,9 +8,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TempItemRequest {
-    private String productName;
-    private String quantity;
-    private String price;
-    private String productLink;
-    private String reason;
+    private String itemName;
+    private Integer itemCount;
+    private Integer itemPrice; // Changed to Integer based on API spec example
+    private String itemImage;
 }
