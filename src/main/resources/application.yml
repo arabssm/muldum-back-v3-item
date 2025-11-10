@@ -3,13 +3,13 @@ server:
 
 spring:
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5001/muldum_item}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5002/${DB_NAME:muldum_room}}
     username: ${DB_USER:muldum}
     password: ${DB_PASS:muldum_pass}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: update # In production, consider using 'validate' or a migration tool like Flyway/Liquibase
+      ddl-auto: update
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
