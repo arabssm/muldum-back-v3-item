@@ -3,6 +3,7 @@ package com.muldum.item.domain;
 import com.muldum.item.domain.enums.ItemStatus;
 import com.muldum.item.domain.enums.TeamType;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
@@ -13,6 +14,7 @@ import java.time.LocalDateTime;
 @ToString
 @AllArgsConstructor
 @EqualsAndHashCode(of = "id")
+@Builder
 public class ItemRequest {
 
     private final String id;
