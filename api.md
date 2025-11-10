@@ -1,8 +1,8 @@
-# API 명세서
+# 📝 API 명세서
 
-### StudentItemController
+### 👨‍🎓 StudentItemController
 
--   **기본 경로:** `/std/item-requests`
+-   **기본 경로:** `/std/items`
 -   **공통 제약:** 모든 API는 `ROLE_STUDENT` 권한을 가진 사용자만 호출할 수 있습니다. (JWT Bearer 토큰 필요)
 
 ---
@@ -19,11 +19,13 @@
         ```json
         [
           {
-                            "itemRequestId": "uuid-1",
-                            "itemRequestName": "USB-C 타입 허브",
-                            "itemRequestPrice": "35000",
-                            "itemRequestCount": 1,
-                            "itemRequestStatus": "PENDING"          }
+            "itemId": 1,
+            "itemName": "USB-C 타입 허브",
+            "itemPrice": 35000,
+            "itemCount": 1,
+            "itemImage": "https://image.example.com/hub.png",
+            "itemStatus": "PENDING"
+          }
         ]
         ```
 
@@ -62,10 +64,11 @@
         ```json
         [
           {
-                "itemRequestId": "uuid-2",
-                "itemRequestName": "기계식 키보드",
-                "itemRequestPrice": "120000",
-                "itemRequestCount": 1
+            "itemId": 2,
+            "itemName": "기계식 키보드",
+            "itemPrice": 120000,
+            "itemCount": 1,
+            "itemImage": "https://image.example.com/keyboard.png"
           }
         ]
         ```
@@ -79,11 +82,10 @@
     -   **Body:** `TempItemRequest`
         ```json
         {
-            "itemRequestName": "무선 마우스",
-            "itemRequestQuantity": 1,
-            "itemRequestPrice": "45000",
-            "itemRequestLink": "https://example.com/mouse",
-            "itemRequestReason": "팀 프로젝트에 필요합니다."
+          "itemName": "무선 마우스",
+          "itemPrice": 45000,
+          "itemCount": 1,
+          "itemImage": "https://image.example.com/mouse.png"
         }
         ```
 -   **응답:**
@@ -98,12 +100,11 @@
 
 #### 5. 임시 저장 물품 삭제
 
--   **`DELETE /temp/{item_request_id}`**
--   **설명:** 임시 저장된 물품 요청을 삭제합니다.
--   **인증:** 필요 (학생)
--   **Request:**
-    -   Header: `Authorization: Bearer {token}`
-    -   Path Variable: `item_request_id` (물품 요청 ID)
+-   **`DELETE /temp/{item_id}`**
+-   **설명:** 임시 저장된 특정 물품을 삭제합니다.
+-   **요청:**
+    -   Header: `Authorization: Bearer <access_token>`
+    -   Path Variable: `item_id` (물품 ID)
 -   **응답:**
     -   `200 OK` / `400 Bad Request`
     -   **Body:** `ItemResponse`
@@ -116,21 +117,18 @@
 
 #### 6. 임시 저장 물품 수정
 
--   **`PATCH /temp/{item_request_id}`**
--   **설명:** 임시 저장된 물품 요청을 수정합니다.
--   **인증:** 필요 (학생)
--   **Request:**
-    -   Header: `Authorization: Bearer {token}`
-    -   Path Variable: `item_request_id` (물품 요청 ID)
+-   **`PATCH /{item_id}`**
+-   **설명:** 임시 저장된 물품의 정보를 수정합니다. (최종 제출된 물품은 수정 불가)
+-   **요청:**
+    -   Header: `Authorization: Bearer <access_token>`
+    -   Path Variable: `item_id` (물품 ID)
     -   **Body:** `TempItemRequest`
-    -   **예시:**
         ```json
         {
-            "itemRequestName": "무선 마우스 (블랙)",
-            "itemRequestQuantity": 1,
-            "itemRequestPrice": "48000",
-            "itemRequestLink": "https://example.com/mouse_black.png",
-            "itemRequestReason": "색상 변경"
+          "itemName": "무선 마우스 (블랙)",
+          "itemPrice": 48000,
+          "itemCount": 1,
+          "itemImage": "https://image.example.com/mouse_black.png"
         }
         ```
 -   **응답:**
@@ -145,11 +143,11 @@
 
 #### 7. 최종 제출 물품 삭제
 
--   **`DELETE /{item_request_id}`**
+-   **`DELETE /{item_id}`**
 -   **설명:** 최종 제출된 물품 요청을 삭제합니다. (교사가 승인하기 전까지만 가능)
 -   **요청:**
     -   Header: `Authorization: Bearer <access_token>`
-    -   Path Variable: `item_request_id` (물품 요청 ID)
+    -   Path Variable: `item_id` (물품 ID)
 -   **응답:**
     -   `200 OK` / `400 Bad Request`
     -   **Body:** `ItemResponse`
@@ -163,7 +161,7 @@
 #### 8. 물품 최종 제출
 
 -   **`PATCH /`**
--   **설명:** 임시 저장된 모든 물품 요청을 교사에게 승인 요청하기 위해 최종 제출합니다.
+-   **설명:** 임시 저장된 모든 물품을 교사에게 승인 요청하기 위해 최종 제출합니다.
 -   **요청:**
     -   Header: `Authorization: Bearer <access_token>`
 -   **응답:**
@@ -188,13 +186,15 @@
         ```json
         [
           {
-            "itemRequestStatus": "APPROVED",
+            "itemId": 1,
+            "itemName": "USB-C 타입 허브",
+            "itemStatus": "APPROVED",
             "deliveryNumber": "123456789012"
           },
           {
-            "itemRequestId": "uuid-3",
-            "itemRequestName": "모니터 받침대",
-            "itemRequestStatus": "REJECTED",
+            "itemId": 3,
+            "itemName": "모니터 받침대",
+            "itemStatus": "REJECTED",
             "deliveryNumber": null
           }
         ]
@@ -218,9 +218,9 @@
 
 ---
 
-### TeacherItemController
+### 👨‍🏫 TeacherItemController
 
--   **기본 경로:** `/tch/item-requests`
+-   **기본 경로:** `/tch/items`
 -   **공통 제약:** 모든 API는 `ROLE_TEACHER` 권한을 가진 사용자만 호출할 수 있습니다. (JWT Bearer 토큰 필요)
 
 ---
@@ -228,13 +228,13 @@
 #### 1. 승인된 물품 목록 XLSX 다운로드
 
 -   **`GET /xlsx`**
--   **설명:** 승인된 모든 물품 요청 목록을 XLSX(엑셀) 파일 형식으로 다운로드합니다.
+-   **설명:** 승인된 모든 물품 목록을 XLSX(엑셀) 파일 형식으로 다운로드합니다.
 -   **요청:**
     -   Header: `Authorization: Bearer <access_token>`
 -   **응답:**
     -   `200 OK`
     -   **Body:** `InputStreamResource` (XLSX 파일)
-    -   Header: `Content-Disposition: attachment; filename=approved_item_requests.xlsx`
+    -   Header: `Content-Disposition: attachment; filename=approved_items.xlsx`
 
 #### 2. 전체 승인 대기 물품 목록 조회
 
@@ -248,13 +248,14 @@
         ```json
         [
           {
-            "itemRequestId": "uuid-1",
+            "itemId": 1,
             "studentName": "김학생",
             "teamName": "A팀",
-            "itemRequestName": "USB-C 타입 허브",
-            "itemRequestPrice": "35000",
-            "itemRequestCount": 1,
-            "itemRequestStatus": "PENDING"
+            "itemName": "USB-C 타입 허브",
+            "itemPrice": 35000,
+            "itemCount": 1,
+            "itemImage": "https://image.example.com/hub.png",
+            "itemStatus": "PENDING"
           }
         ]
         ```
@@ -272,7 +273,7 @@
 #### 4. 팀별 전체 물품 목록 조회
 
 -   **`GET /{teamId}`**
--   **설명:** 특정 팀(`teamId`)의 모든 물품 요청(상태 무관) 목록을 조회합니다.
+-   **설명:** 특정 팀(`teamId`)의 모든 물품(상태 무관) 목록을 조회합니다.
 -   **요청:**
     -   Header: `Authorization: Bearer <access_token>`
     -   Path Variable: `teamId` (팀 ID)
@@ -283,13 +284,13 @@
 #### 5. 전체 승인 대기 물품 목록 조회 (중복 API)
 
 -   **`GET /not-approved`**
--   **설명:** `GET /` 와 동일하게, 승인 대기 중인 모든 물품 요청 목록을 조회합니다.
+-   **설명:** `GET /` 와 동일하게, 승인 대기 중인 모든 물품 목록을 조회합니다.
 -   **요청/응답:** `GET /` 와 동일
 
 #### 6. 팀별 승인 대기 물품 목록 조회
 
 -   **`GET /{teamId}/not-approved`**
--   **설명:** 특정 팀(`teamId`)의 승인 대기 중인 물품 요청 목록을 조회합니다.
+-   **설명:** 특정 팀(`teamId`)의 승인 대기 중인 물품 목록을 조회합니다.
 -   **요청:**
     -   Header: `Authorization: Bearer <access_token>`
     -   Path Variable: `teamId` (팀 ID)
@@ -300,7 +301,7 @@
 #### 7. 팀별 승인된 물품 목록 조회
 
 -   **`GET /{teamId}/approved`**
--   **설명:** 특정 팀(`teamId`)의 승인된 물품 요청 목록을 조회합니다.
+-   **설명:** 특정 팀(`teamId`)의 승인된 물품 목록을 조회합니다.
 -   **요청:**
     -   Header: `Authorization: Bearer <access_token>`
     -   Path Variable: `teamId` (팀 ID)
@@ -311,7 +312,7 @@
 #### 8. 팀별 거절된 물품 목록 조회
 
 -   **`GET /{teamId}/rejected`**
--   **설명:** 특정 팀(`teamId`)의 거절된 물품 요청 목록을 조회합니다.
+-   **설명:** 특정 팀(`teamId`)의 거절된 물품 목록을 조회합니다.
 -   **요청:**
     -   Header: `Authorization: Bearer <access_token>`
     -   Path Variable: `teamId` (팀 ID)
@@ -322,7 +323,7 @@
 #### 9. 전체 거절된 물품 목록 조회
 
 -   **`GET /rejected`**
--   **설명:** 모든 팀의 거절된 물품 요청 목록을 조회합니다.
+-   **설명:** 모든 팀의 거절된 물품 목록을 조회합니다.
 -   **요청:**
     -   Header: `Authorization: Bearer <access_token>`
 -   **응답:**
@@ -339,11 +340,11 @@
         ```json
         [
           {
-            "itemRequestId": "uuid-2",
+            "itemId": 2,
             "rejectReason": "예산 초과"
           },
           {
-            "itemRequestId": "uuid-5",
+            "itemId": 5,
             "rejectReason": "중복 요청"
           }
         ]
@@ -360,15 +361,15 @@
 
 #### 11. 물품 승인 처리
 
--   **`POST /{item_request_id}/submit`**
+-   **`PATCH /submit`**
 -   **설명:** 하나 이상의 물품 요청을 '승인' 상태로 변경합니다.
 -   **요청:**
     -   Header: `Authorization: Bearer <access_token>`
     -   **Body:** `List<ApproveItemRequest>`
         ```json
         [
-          { "itemRequestId": "uuid-1" },
-          { "itemRequestId": "uuid-4" }
+          { "itemId": 1 },
+          { "itemId": 4 }
         ]
         ```
 -   **응답:**
@@ -384,13 +385,13 @@
 #### 12. 운송장 번호 등록
 
 -   **`PATCH /delivery_num`**
--   **설명:** 승인된 물품 요청에 대해 운송장 번호를 등록합니다.
+-   **설명:** 승인된 물품에 대해 운송장 번호를 등록합니다.
 -   **요청:**
     -   Header: `Authorization: Bearer <access_token>`
     -   **Body:** `DeliveryNumberRequest`
         ```json
         {
-          "item_request_id": "uuid-1",
+          "item_id": 1,
           "delivery_number": "123456789012"
         }
         ```
@@ -399,24 +400,24 @@
     -   **Body:** `DeliveryNumberResponse`
         ```json
         {
-          "itemRequestId": "uuid-1",
+          "itemId": 1,
           "deliveryNumber": "123456789012"
         }
         ```
 
 #### 13. 최종 제출 물품 수정
 
--   **`PATCH /{item_request_id}`**
--   **설명:** 교사가 물품 요청의 이름, 가격, 수량 등을 수정합니다.
+-   **`PATCH /{item_id}`**
+-   **설명:** 학생이 최종 제출한 물품의 이름, 가격, 수량 등을 수정합니다.
 -   **요청:**
     -   Header: `Authorization: Bearer <access_token>`
-    -   Path Variable: `item_request_id` (물품 요청 ID)
+    -   Path Variable: `item_id` (물품 ID)
     -   **Body:** `UpdateItemRequest`
         ```json
         {
-          "itemRequestName": "USB-C 타입 멀티 허브",
-          "itemRequestPrice": "37000",
-          "itemRequestCount": 1
+          "itemName": "USB-C 타입 멀티 허브",
+          "itemPrice": 37000,
+          "itemCount": 1
         }
         ```
 -   **응답:**
