@@ -9,7 +9,7 @@ version = '0.0.1-SNAPSHOT'
 description = 'item service for muldum'
 
 java {
-    sourceCompatibility = '17'
+    sourceCompatibility = '21'
 }
 
 configurations {
@@ -39,6 +39,8 @@ dependencies {
     implementation 'org.apache.commons:commons-text:1.12.0'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'com.h2database:h2' // Add H2 database for testing
+    testImplementation 'org.springframework.security:spring-security-test' // Add spring-security-test
 }
 
 tasks.named('test') {
