@@ -1,4 +1,4 @@
-package com.muldum.item.application.port.in;
+package com.muldum.item.application.port.in.command.student.query;
 
 import lombok.Getter;
 
